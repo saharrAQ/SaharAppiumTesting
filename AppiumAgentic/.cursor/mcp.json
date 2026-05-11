@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "harri-appium": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/mcps/user-appium/index.js"],
+      "envFile": "${workspaceFolder}/.env"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/node_modules/@playwright/mcp/cli.js",
+        "--browser",
+        "chrome"
+      ],
+      "envFile": "${workspaceFolder}/.env"
+    },
+    "playwright-second": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/node_modules/@playwright/mcp/cli.js",
+        "--browser",
+        "chrome",
+        "--isolated"
+      ],
+      "envFile": "${workspaceFolder}/.env"
+    }
+  }
+}

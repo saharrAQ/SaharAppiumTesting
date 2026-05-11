@@ -1,0 +1,13 @@
+---
+description: Prefer updating knowledge/harri docs when repeatable automation truths surface—not only conversational memory.
+alwaysApply: true
+---
+
+# Knowledge hygiene (Harri)
+
+When reusable facts emerge (nav labels, known-good waits, tenant-neutral quirks):
+
+1. Edit the smallest **authoritative stub** (`knowledge/harri/<topic>.md` or **`mobile-team-hub-android.md`** for kiosk specifics).
+2. Keep entries **bite-sized**, not essay-length digressions unrelated to QA.
+3. Append routing hints to **`scenario-routing.md`** if the playbook path differs from existing bullets.
+4. **Never persist secrets**, tokens, or raw credentials—cite `.env` variable names instead.

@@ -1,0 +1,47 @@
+{
+  "android": {
+    "appium:automationName": "UiAutomator2",
+    "appium:platformName": "Android",
+    "appium:deviceName": "<ANDROID_DEVICE_NAME>",
+    "appium:platformVersion": "<API_LEVEL_OR_VERSION>",
+    "appium:udid": "<ADB_UDID>",
+    "appium:app": "<ABSOLUTE_PATH_TO_APK>",
+    "appium:autoGrantPermissions": true,
+    "appium:appWaitDuration": 90000,
+    "appium:uiautomator2ServerLaunchTimeout": 120000,
+    "appium:waitForIdleTimeout": 10000,
+    "appium:noReset": true,
+    "appium:fullReset": false
+  },
+  "android_teamhub_installed": {
+    "platformName": "Android",
+    "appium:automationName": "UiAutomator2",
+    "appium:deviceName": "<ANDROID_DEVICE_NAME>",
+    "appium:udid": "<ADB_UDID>",
+    "appium:noReset": true,
+    "appium:fullReset": false,
+    "appium:autoGrantPermissions": true,
+    "appium:appWaitDuration": 90000,
+    "appium:uiautomator2ServerLaunchTimeout": 120000,
+    "appium:waitForIdleTimeout": 10000,
+    "appium:appPackage": "com.harri.hub",
+    "appium:appActivity": ".launcher.compose.splash.SplashScreenActivity"
+  },
+  "ios": {
+    "appium:automationName": "XCUITest",
+    "appium:platformName": "iOS",
+    "appium:deviceName": "<SIMULATOR_OR_DEVICE_NAME>",
+    "appium:platformVersion": "<IOS_VERSION>",
+    "appium:udid": "<XCODE_UDID>",
+    "appium:app": "<ABSOLUTE_PATH_TO_APP_OR_IPA>",
+    "appium:wdaLaunchTimeout": 120000,
+    "appium:iosInstallPause": 2000,
+    "appium:noReset": true,
+    "appium:fullReset": false
+  },
+  "general": {
+    "platformName": "mac",
+    "appium:automationName": "mac2",
+    "appium:bundleId": "com.apple.Safari"
+  }
+}

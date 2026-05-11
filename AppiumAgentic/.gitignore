@@ -1,0 +1,12 @@
+node_modules/
+screenshots/*.png
+test-cases/screenshots/**/*.png
+.env
+*.log
+.DS_Store
+
+# Local Playwright MCP profile override (see .env.example PLAYWRIGHT_MCP_USER_DATA_DIR)
+.playwright-mcp-secondary/
+
+# Ephemeral UIAutomator dumps (refresh knowledge doc instead of committing)
+knowledge/harri/_th_dump*.xml

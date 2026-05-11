@@ -1,0 +1,23 @@
+---
+description: After Harri MCP/browser test runs, empty the .playwright-mcp folder at repo root (keep the folder).
+alwaysApply: true
+---
+
+# Post-run cleanup — `.playwright-mcp`
+
+When an **executable test case run** finishes (all cases in the session or suite are done, and the **final** test report is written per `.cursor/agents/Testing-Agent.md` and `.cursor/rules/autonomous-execution.mdc`):
+
+## Where it is (finding the folder)
+
+- **Path:** **`<repository root>/.playwright-mcp/`** — the name starts with a **dot** (hidden on Unix). Use **`.playwright-mcp`** (Playwright **MCP** artifact dir), not `.playwright-map`.
+- **Repository root** is the directory that contains `.cursor/` (including `.cursor/agents/`) and usually `.git/`. Run cleanup **from that directory** (e.g. `cd` to the workspace root before `find`).
+- **Visibility:** A plain `ls` may hide it; use **`ls -a`**, **`test -d .playwright-mcp`**, or list the repo root in your editor to confirm it exists.
+
+## What to do
+
+1. **Empty** **`.playwright-mcp/`** — delete **only its contents** (files and subdirectories), not the folder itself.
+2. **How:** From the repository root, if the directory exists: prefer `find .playwright-mcp -mindepth 1 -delete` so the folder stays empty; `rm -rf .playwright-mcp/*` is acceptable if nothing relies on hidden dotfiles inside that folder.
+3. **When:** Run this **once**, as the **last** cleanup step after reporting—not between independent test cases in a multi-case run.
+4. **If the folder does not exist:** Do nothing; no error.
+
+This applies to runs driven by **MCP browser automation** (Playwright MCP, cursor-ide-browser, etc.) against Harri. Do **not** delete other artifact directories unless a test case or user explicitly asks.

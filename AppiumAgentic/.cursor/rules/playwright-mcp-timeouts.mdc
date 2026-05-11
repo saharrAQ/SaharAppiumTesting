@@ -1,0 +1,21 @@
+---
+description: Forbid raising Playwright page default timeouts in browser_run_code; match MCP init defaults.
+alwaysApply: true
+---
+
+# Playwright MCP — do not inflate `page` default timeouts
+
+The repo’s optional `--init-page` hook (`mcps/user-Playwright/tools/playwright-mcp-init-page.mjs`) sets **action** and **navigation** defaults (`DEFAULT_ACTION_TIMEOUT_MS` / `DEFAULT_NAVIGATION_TIMEOUT_MS`). Built-in MCP tools align with those values when wired per `mcps/user-Playwright/tools/README.md`.
+
+## Rules for agents
+
+1. **Do not** call `page.setDefaultTimeout()`, `page.setDefaultNavigationTimeout()`, or `browserContext.setDefaultTimeout()` with **higher** values inside `browser_run_code` (or any inline Playwright snippet) **unless the user explicitly asks** for a longer global wait.
+2. **Prefer instead:**
+   - **`browser_wait_for`** for fixed delays or waiting for text;
+   - **Per-locator timeouts** only where needed: `locator.click({ timeout: 15000 })` (keep the number modest);
+   - **Fixing selectors / flow** when something “needs 60s”—that usually means the locator is wrong, not that the default is too low.
+3. **If** a snippet must temporarily change defaults, **restore** them in a `finally` block to `DEFAULT_ACTION_TIMEOUT_MS` (5000) and `DEFAULT_NAVIGATION_TIMEOUT_MS` (17000) from `playwright-mcp-init-page.mjs`.
+
+## Why
+
+Raising the page default (e.g. to 60000) **sticks for the whole page** and overrides MCP/init behavior, hides broken locators behind long hangs, and diverges from how `browser_click` / `browser_snapshot` behave.

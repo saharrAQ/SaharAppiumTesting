@@ -1,0 +1,32 @@
+{
+  "name": "harri-agentic-testing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Harri agentic QA — Playwright MCP + Appium MCP, Cursor agents/skills/knowledge.",
+  "scripts": {
+    "test:smoke": "node tests/smoke.test.js",
+    "test:platform": "node tests/platform-smoke.test.js",
+    "test:calculator": "node tests/calculator-smoke.test.js",
+    "test:opencalc-ui": "node tests/opencalc-ui.test.js",
+    "test:calendar": "node tests/calendar-open.test.js",
+    "test:teamhub-shift": "node tests/teamhub-scheduled-shift.test.js",
+    "test:teamhub-login": "node tests/teamhub-login.test.js",
+    "test:teamhub-paid-time-location": "node tests/teamhub-paid-time-location.test.js",
+    "test:teamhub-unscheduled": "node tests/teamhub-unscheduled-shift.test.js",
+    "test:teamhub-e2e-unscheduled": "node tests/teamhub-e2e-unscheduled-flow.test.js",
+    "test:teamhub-start-employee": "node tests/teamhub-start-employee-visible.test.js",
+    "test:harri-punch-adjust": "node tests/harri-employer-punch-adjust.mjs",
+    "mcp": "node mcps/user-appium/index.js",
+    "mcp:playwright": "node ./node_modules/@playwright/mcp/cli.js",
+    "mcp:playwright:chrome": "node ./node_modules/@playwright/mcp/cli.js --browser chrome"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "webdriverio": "^9.5.1"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.75",
+    "playwright-core": "^1.52.0"
+  }
+}

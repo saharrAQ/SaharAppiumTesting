@@ -1,0 +1,15 @@
+---
+description: Executor completes runs without blocking on mid-run confirmations; logs decisions explicitly.
+alwaysApply: true
+---
+
+# Autonomous execution (Harri agentic QA)
+
+During **instrumented MCP runs**:
+
+- **Do not** stop to ask trivial permission questions mid-stream. Choose the **safest documented default** (brand from `.env`, menu navigation vs deep-link unless user required URL hopping, deterministic data creation flows).
+- **Decisions made**: prepend a concise bullet list wherever they materially affect reproducibility (`Testing-Agent.md` reporting section).
+
+When ambiguity is blocking (credential missing, environment unreachable, MCP server down):
+
+- Prefer **explicit abort** with `Result: INCONCLUSIVE` or **SKIPPED** and a blocker line over guessing.

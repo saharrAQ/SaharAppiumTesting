@@ -1,0 +1,12 @@
+---
+description: Honor user-specified calendar dates and time ranges; never silently substitute another day or period.
+alwaysApply: true
+---
+
+# Honor requested dates and periods
+
+When the test case or user specifies a **calendar date**, **week**, or **time range** for where something must happen (e.g. where a shift belongs, which day to open in Schedule, which period a report or filter should use), **target that moment in the UI** (date picker, week navigator, range controls, etc.) and treat it as part of the scenario’s success criteria.
+
+**Do not** perform the action on a **different** date or period because the requested one is empty, slow to load, locked, blocked, or otherwise awkward—unless the **test case explicitly** allows a fallback or the **user explicitly** agrees to change the target after you explain the situation.
+
+If the requested target **cannot** be used (e.g. schedule lock, permission denial, validation error, missing grid), **stop**, **report what blocked you** on the requested target, and **ask** how to proceed. **Do not** silently pick another day or week to complete the flow and present it as if it matched the original request.

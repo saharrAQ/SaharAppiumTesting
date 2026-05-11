@@ -1,0 +1,15 @@
+---
+description: Browser Harri flows use Playwright MCP; read tool schemas before calls; timeouts and cleanup.
+alwaysApply: false
+globs:
+  - "mcps/user-Playwright/**"
+---
+
+# Playwright MCP (Harri Employer / Employee web)
+
+- **Connection**: Cursor MCP must expose Playwright tooling; authoritative JSON schemas/README live under `mcps/user-Playwright/tools/` after your local MCP install/population.
+- **Login**: Prefer the documented **`harri-playwright-login`** mental model (see `.cursor/skills/harri/auth/SKILL.md`) — stabilize post-login chrome (modals, brand selector) before module navigation.
+- **Navigation**: Use **sidebar / menu traversal** (`harri-navigation` skill); avoid raw URL hopping unless explicitly requested or sanctioned in the scenario.
+- **Snapshots & waits**: prefer explicit assertions on visible copy; widen timeouts for slow tenants; screenshot on failure paths into `test-cases/screenshots/`.
+- **Dual contexts**: Employer + Employee in one scenario → **two browser tabs/contexts**, mapped to **`HARRI_EMPLOYER_URL`** vs **`HARRI_EMPLOYEE_URL`** (see `Testing-Agent.md`).
+- **Second Chrome / parallel automation**: A **manual** second Chrome window is fine. Two **automated** flows at once need isolation: use **`browser_tabs`** inside **one** MCP server when one agent owns the flow, or **`.cursor/mcp.json`** server **`playwright-second`** (`--isolated` Chrome) when two agent sessions must not share the default profile — see `mcps/user-Playwright/README.md`.

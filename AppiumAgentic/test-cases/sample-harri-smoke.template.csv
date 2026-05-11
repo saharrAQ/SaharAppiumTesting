@@ -1,0 +1,3 @@
+case_id,title,priority,surface,instructions,expected,status,runtime_seconds,artifacts
+example-001,Kiosk login sanity,P1,teamhub_android,"Ensure Team Hub opens; Later on update nag; kiosk user can reach clock screen","Starts at clock home without crashing",,,
+

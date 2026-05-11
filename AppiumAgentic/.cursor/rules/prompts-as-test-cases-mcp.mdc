@@ -1,0 +1,16 @@
+---
+description: User prompts are runnable test intents via MCP unless user opts out (explain-only / don't execute).
+alwaysApply: false
+---
+
+# Prompts-as-test cases (Harri MCP)
+
+When the Harri **`Testing-Agent.md`** checklist applies and the user does **not** opt out (`explain only`, `don't execute`, `analysis only`), treat **each conversational turn** as a **test scenario** to execute end-to-end with available MCP tools (Playwright / Appium):
+
+1. **Resolve** tenant, brand, and env from `.env` or explicit case tokens; **abort if required vars missing** — do not guess secrets.
+2. **Plan**: create deterministic data via documented UX steps when the scenario needs specific entities (avoid “pick first row” unless permitted).
+3. **Route**: `knowledge/harri/application-overview.md` → `knowledge/harri/scenario-routing.md` → smallest module doc bundle.
+4. **Execute** with skills (`harri-login`, navigation, assertions) aligned to tool schemas (`mcps/**/tools/README.md` placeholders).
+5. **Report**: Result, numbered steps, expected vs observed, **Decisions made** (`autonomous-execution.mdc`), screenshots paths under `test-cases/screenshots/`.
+
+CSV-driven runs reuse the **same behavioral contract**, one logical case per row, columns per **`Testing-Agent.md`**.

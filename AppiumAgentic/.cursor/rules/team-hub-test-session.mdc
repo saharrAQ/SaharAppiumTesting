@@ -1,0 +1,28 @@
+---
+description: Team Hub test/MCP rules — no logout; update dialog → Later; tablet dismiss via two-finger bottom swipe; keep noReset.
+alwaysApply: true
+---
+
+# Team Hub — read before executing tests or MCP-driven TH flows
+
+Apply these constraints whenever running or editing **`tests/*.js`**, **`npm run test:*`**, or Appium/Webdriver flows against **Team Hub (`com.harri.hub`)**.
+
+## 1. Do **not** log out from Team Hub
+
+- Do **not** automate or advise steps that tap **Logout**, **Sign out**, or tenant/session teardown inside TH.
+- Keep sessions **stateful** across runs: **`appium:noReset: true`** (already used in Team Hub scripts) — do not switch to **`fullReset`** / wiping app data unless the user explicitly asks.
+- Prefer **`activateApp`**, **`back`**, or closing only the automation session (**`deleteSession`**) rather than UX that signs the user out of TH.
+
+## 2. **“Update available”** dialog when opening Team Hub
+
+- If Team Hub shows an **update / store** style dialog at launch, dismiss it by tapping **`Later`** (not “Update”).
+- Scripts already target **`laterButton`** / **`Later`** — keep that behavior; humans and MCP-driven flows should do the same so tests stay deterministic.
+
+## 3. Dismissing / “killing” the app on the tablet emulators
+
+When a **human** needs to dismiss Team Hub from the foreground (multitasking / stop interacting with TH):
+
+- Use a **two-finger swipe from the bottom of the screen** (tablet/recents gesture) rather than relying on adb `force-stop` as the default habit.
+- For **automated** runs, killing the UA2 session is normal; avoid extra steps that confuse that with signing out or clearing TH credentials (see rule 1).
+
+If you extend MCP tools or tests with **explicit app termination**, document why it does **not** log the user out, or gate it behind explicit user confirmation.
